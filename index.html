@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Marcella Peres Bordados</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Ateliê de bordado eletrônico para enxoval de bebê: toalhas, fraldas e saídas de maternidade com nome, monograma e desenhos personalizados.">
+<meta property="og:title" content="Marcella Peres Bordados">
+<meta property="og:description" content="Enxoval de bebê com bordado eletrônico personalizado. Peça seu orçamento pelo WhatsApp.">
+<meta property="og:image" content="img/oliver.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: cabeçalho fixo, herói em duas colunas (texto + vídeo vertical), seções alternando papel branco e rosa claro.
+   Motivo visual: pesponto (borda tracejada) vindo da costura do bordado. Paleta tirada da logo (flor rosa antigo + folhas sálvia). */
+:root{
+  --rose:#B07F7D;
+  --rose-deep:#8F5F5E;
+  --rose-soft:#E4CDCA;
+  --blush:#F7EEEB;
+  --paper:#FFFCFA;
+  --sage:#8C9580;
+  --sage-soft:#E3E8DC;
+  --ink:#2B2727;
+  --night:#181011;
+  --muted:#6F6562;
+  --line:#E9DAD6;
+  --wa:#25D366;
+  --wa-deep:#128C4A;
+  --f-display:"Cormorant Garamond","Times New Roman",serif;
+  --f-body:"Jost","Helvetica Neue",Arial,sans-serif;
+  --f-script:"Allura","Brush Script MT",cursive;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px));
+  --gutter-r:max(16px,env(safe-area-inset-right,0px));
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-body);font-weight:300;font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:500;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose-deep);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.eyebrow{font-size:.74rem;letter-spacing:.28em;text-transform:uppercase;font-weight:500;color:var(--rose-deep)}
+.sec{padding-block:clamp(64px,9vw,110px)}
+.sec--blush{background:var(--blush)}
+.sec-head{display:grid;gap:14px;max-width:640px;margin-bottom:clamp(32px,5vw,56px)}
+.sec-head h2{font-size:clamp(2.1rem,4.6vw,3.3rem)}
+.sec-head h2 em{font-style:italic;color:var(--rose)}
+.sec-head p{color:var(--muted)}
+.stitch{border:1.5px dashed var(--rose)}
+.rv{opacity:.3;filter:blur(5px);transform:translateY(30px);transition:opacity 1s,filter 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;filter:none;transform:none}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 28px;border-radius:999px;border:1.5px solid var(--rose);background:var(--rose);color:#fff;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:500;text-decoration:none;box-shadow:0 8px 22px -10px rgba(143,95,94,.7);transition:transform .25s,background .25s,box-shadow .25s}
+.btn:hover{background:var(--rose-deep);border-color:var(--rose-deep);transform:translateY(-2px)}
+.btn--ghost{background:transparent;color:var(--rose-deep);box-shadow:none}
+.btn--ghost:hover{background:var(--rose-soft);color:var(--rose-deep);border-color:var(--rose)}
+.btn--wa{background:var(--wa-deep);border-color:var(--wa-deep)}
+.btn--wa:hover{background:#0e7a40;border-color:#0e7a40}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* cabeçalho */
+.top{position:fixed;top:0;left:0;right:0;padding-top:env(safe-area-inset-top,0px);z-index:60;background:rgba(255,252,250,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);transition:background .5s,border-color .5s}
+.top.at-top{background:linear-gradient(180deg,rgba(24,16,17,.6),transparent);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:transparent}
+.top.at-top .brand span{color:#fff}
+.top.at-top .brand img{filter:brightness(0) invert(1) opacity(.92)}
+.top.at-top .nav a{color:#fff}
+.top.at-top .nav a:hover{border-color:var(--rose-soft)}
+.top.at-top .burger{border-color:rgba(255,255,255,.75)}
+.top.at-top .burger i,.top.at-top .burger i::before,.top.at-top .burger i::after{background:#fff}
+.top.at-top .burger[aria-expanded="true"] i{background:transparent}
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:70;background:var(--rose);transform-origin:0 50%;transform:scaleX(var(--sp,0));pointer-events:none}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{height:46px;width:auto}
+.brand span{font-size:.8rem;letter-spacing:.3em;font-weight:400;text-transform:uppercase;line-height:1.25}
+.nav{display:flex;gap:30px;align-items:center}
+.nav a{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:400;padding:8px 0;border-bottom:1.5px dashed transparent;transition:border-color .2s,color .2s}
+.nav a:hover{border-color:var(--rose);color:var(--rose-deep)}
+.burger{display:none;width:46px;height:46px;border:1.5px dashed var(--rose);border-radius:50%;background:none;position:relative}
+.burger i,.burger i::before,.burger i::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:1.5px;background:var(--rose-deep);transform:translate(-50%,-50%);transition:transform .3s,opacity .3s}
+.burger i::before{transform:translate(-50%,-6px)}
+.burger i::after{transform:translate(-50%,5px)}
+.burger[aria-expanded="true"] i{background:transparent}
+.burger[aria-expanded="true"] i::before{transform:translate(-50%,-50%) rotate(45deg)}
+.burger[aria-expanded="true"] i::after{transform:translate(-50%,-50%) rotate(-45deg)}
+
+/* herói cinematográfico: foto em tela cheia com zoom lento, cartão 3D à direita, nome bordado em pesponto */
+.hero{position:relative;isolation:isolate;min-height:min(96vh,880px);display:flex;align-items:center;padding-block:calc(72px + env(safe-area-inset-top,0px) + 48px) 110px;background:var(--night);color:#fff;overflow:hidden}
+.hero-bg{position:absolute;inset:-6%;z-index:-4;transform:translate3d(var(--px,0px),calc(var(--py,0px) + var(--sy,0px)),0);transition:transform .4s ease-out}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;filter:brightness(.6) saturate(.95) blur(1.5px);transition:opacity 1.8s ease}
+.hero-bg img.on,.hero-bg img.prev{animation:kb 14s ease-out forwards}
+.hero-bg img.on{opacity:1}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.17) translate(-1.5%,-1%)}}
+.hero::before{content:"";position:absolute;inset:0;z-index:-3;background:linear-gradient(90deg,rgba(24,16,17,.95) 0%,rgba(24,16,17,.74) 42%,rgba(24,16,17,.25) 100%),linear-gradient(180deg,rgba(24,16,17,.55),transparent 26%,transparent 62%,rgba(24,16,17,.9))}
+.hero::after{content:"";position:absolute;inset:-60px;z-index:-1;pointer-events:none;opacity:.12;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");animation:grain .9s steps(5) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-18px,12px)}40%{transform:translate(14px,-20px)}60%{transform:translate(-10px,-8px)}80%{transform:translate(20px,16px)}100%{transform:translate(0,0)}}
+.spot{position:absolute;inset:0;z-index:-2;pointer-events:none;background:radial-gradient(520px circle at var(--sx,72%) var(--sy,40%),rgba(228,205,202,.2),transparent 62%)}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,90px);align-items:center}
+.hero .eyebrow{color:var(--rose-soft);display:inline-flex;align-items:center;gap:14px}
+.hero .eyebrow::before{content:"";width:44px;border-top:1.5px dashed var(--rose-soft)}
+.hero h1{font-size:clamp(2.9rem,6.6vw,5.6rem);margin:20px 0 6px;color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.4)}
+.hero h1 em{font-style:italic;color:var(--rose-soft);font-weight:400}
+.stitch-name{height:clamp(84px,11vw,124px);margin-bottom:8px}
+.stitch-name svg{display:block;height:100%;width:auto;max-width:100%;overflow:visible;clip-path:inset(-10% 100% -10% 0)}
+.stitch-name text{font-family:var(--f-script);font-size:112px;fill:#F3DDD9;fill-opacity:0;stroke:#fff;stroke-width:1.3;stroke-dasharray:6 4}
+.stitch-name.go svg{animation:write 2.4s cubic-bezier(.55,.1,.25,1) forwards}
+.stitch-name.go text{animation:fillin 1.2s 1.5s forwards}
+@keyframes write{to{clip-path:inset(-10% -4% -10% 0)}}
+@keyframes fillin{to{fill-opacity:1;stroke-opacity:.5}}
+.hero p.lead{max-width:30em;color:rgba(255,255,255,.8);font-size:1.12rem}
+.hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px}
+.btn--glass{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.5);color:#fff;box-shadow:none;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn--glass:hover{background:rgba(255,255,255,.2);border-color:#fff}
+.btn--glass .pl{width:26px;height:26px;border-radius:50%;background:#fff;color:var(--rose-deep);display:grid;place-items:center}
+.btn--glass .pl svg{width:11px;height:11px;margin-left:2px}
+.hero-card{position:relative;justify-self:center;width:min(100%,380px);perspective:1000px}
+.hero-card::before{content:"";position:absolute;inset:-16px;border:1.5px dashed rgba(243,221,217,.6);border-radius:10px;transform:rotate(3deg)}
+.hc{position:relative;aspect-ratio:4/5;border-radius:6px;overflow:hidden;background:var(--night);box-shadow:0 60px 100px -34px rgba(0,0,0,.85);transform:rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transition:transform .3s ease-out;will-change:transform}
+.hc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.3s ease,transform 8s ease-out;transform:scale(1.06)}
+.hc img.on{opacity:1;transform:scale(1)}
+.hc::after{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(255,255,255,.75);pointer-events:none;z-index:2}
+.cap{position:absolute;left:22px;bottom:22px;z-index:3;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;background:rgba(24,16,17,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:8px 14px;border-radius:999px}
+.dots{display:flex;justify-content:center;gap:6px;margin-top:24px}
+.dots button{position:relative;width:42px;height:20px;padding:0;border:0;background:none}
+.dots button::before,.dots button::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px}
+.dots button::before{background:rgba(255,255,255,.28)}
+.dots button::after{background:var(--rose-soft);transform:scaleX(0);transform-origin:0 50%}
+.dots button.on::after{animation:dotfill 6.5s linear forwards}
+@keyframes dotfill{to{transform:scaleX(1)}}
+.cue{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:rgba(255,255,255,.75);text-decoration:none}
+.cue i{width:1.5px;height:44px;background:linear-gradient(var(--rose-soft),transparent);transform-origin:50% 0;animation:cue 2.2s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* faixa de nomes em movimento */
+.reel{background:var(--night);border-top:1px solid rgba(255,255,255,.08);padding:24px 0 20px;overflow:hidden;color:var(--rose-soft)}
+.reel-track{display:flex;width:max-content;animation:reel 46s linear infinite}
+.reel:hover .reel-track{animation-play-state:paused}
+.reel-group{display:flex;align-items:center;gap:44px;padding-right:44px}
+.reel-group span{font-family:var(--f-script);font-size:clamp(2.1rem,4vw,3.1rem);line-height:1.2;white-space:nowrap}
+.reel-group em{font-family:var(--f-display);font-size:1rem;letter-spacing:.34em;text-transform:uppercase;color:#cbb5b1;white-space:nowrap}
+.reel-group i{width:8px;height:8px;border-radius:50%;border:1.5px dashed var(--rose);flex:none}
+@keyframes reel{to{transform:translateX(-50%)}}
+
+/* frase em tela cheia com paralaxe */
+.stmt{position:relative;isolation:isolate;overflow:hidden;background:var(--night);color:#fff;padding-block:clamp(110px,16vw,190px);text-align:center}
+.stmt-img{position:absolute;left:0;right:0;top:-18%;height:136%;width:100%;object-fit:cover;z-index:-2;opacity:.5;filter:saturate(.8)}
+.stmt::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(24,16,17,.35),rgba(24,16,17,.88) 75%)}
+.stmt .eyebrow{color:var(--rose-soft)}
+.stmt blockquote{margin:22px auto 0;max-width:20em;font-family:var(--f-display);font-weight:400;font-size:clamp(2.2rem,5.6vw,4.4rem);line-height:1.1;text-wrap:balance;text-shadow:0 4px 40px rgba(0,0,0,.5)}
+.stmt blockquote em{color:var(--rose-soft)}
+.stmt hr{width:120px;margin:34px auto 0;border:0;border-top:1.5px dashed var(--rose-soft)}
+.gal button.pic{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .35s ease-out}
+.vm{position:fixed;inset:0;z-index:200;background:rgba(18,12,12,.95);display:grid;place-items:center;padding:max(16px,env(safe-area-inset-top,0px)) var(--gutter-r) max(16px,env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+.vm[hidden]{display:none}
+.vm video{max-height:88vh;max-width:100%;width:auto;border-radius:12px;background:#000}
+.vm .circ{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:var(--gutter-r);border-color:#fff;color:#fff}
+
+/* catálogo cinematográfico: fundo desfocado da foto atual, palco com foto grande, lista numerada e tira de filme */
+.cs{position:relative;isolation:isolate;background:var(--night);color:#fff;padding-block:clamp(72px,9vw,120px);overflow:hidden}
+.cs-bg{position:absolute;inset:-8%;z-index:-3}
+.cs-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(28px) brightness(.42) saturate(1.15);opacity:0;transition:opacity 1.3s ease}
+.cs-bg img.on{opacity:1}
+.cs::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(ellipse at 68% 42%,transparent,rgba(24,16,17,.82) 72%),linear-gradient(180deg,var(--night),transparent 16%,transparent 84%,var(--night))}
+.cs .eyebrow,.cs .sec-head h2 em{color:var(--rose-soft)}
+.cs .sec-head h2{color:#fff}
+.cs .sec-head p{color:rgba(255,255,255,.72)}
+.cs-main{display:grid;grid-template-columns:minmax(210px,270px) minmax(0,1fr);gap:clamp(24px,4vw,60px);align-items:start}
+.cs-list{display:grid;gap:2px}
+.cs-list [role=tab]{display:grid;grid-template-columns:34px minmax(0,1fr);align-items:baseline;text-align:left;background:none;border:0;border-left:1.5px dashed rgba(255,255,255,.22);padding:13px 0 13px 18px;font-family:var(--f-display);font-size:1.5rem;line-height:1.15;color:rgba(255,255,255,.55);transition:color .3s,padding .3s,background .3s,border-color .3s}
+.cs-list [role=tab] small{font-family:var(--f-body);font-size:.68rem;letter-spacing:.14em;opacity:.7}
+.cs-list [role=tab]:hover{color:#fff}
+.cs-list [role=tab][aria-selected=true]{color:#fff;font-weight:600;border-color:var(--rose-soft);padding-left:28px;background:linear-gradient(90deg,rgba(228,205,202,.16),transparent)}
+.cs-stage{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:clamp(22px,4vw,60px);align-items:center}
+.cs-photo{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;box-shadow:0 60px 100px -34px #000;background:var(--night)}
+.cs-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb2 9s ease-out forwards}
+@keyframes kb2{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+.cs-photo::after{content:"";position:absolute;inset:12px;border:1.5px dashed rgba(255,255,255,.75);pointer-events:none;z-index:2}
+.cs-photo .idx{position:absolute;left:24px;top:22px;z-index:3;font-size:.72rem;letter-spacing:.24em;text-shadow:0 1px 10px rgba(0,0,0,.6)}
+.cs-txt{position:relative;min-width:0}
+.cs-ghost{position:absolute;right:-4px;top:-86px;font-family:var(--f-display);font-weight:600;font-size:clamp(7rem,15vw,12rem);line-height:1;color:rgba(255,255,255,.07);pointer-events:none;user-select:none}
+.cs-txt h3{position:relative;font-size:clamp(2.2rem,4vw,3.4rem);color:#fff;padding-bottom:14px;border-bottom:1.5px dashed var(--rose-soft);margin-bottom:20px}
+.cs-txt .lead{color:rgba(255,255,255,.8);margin-bottom:22px}
+.cs-inc{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.cs-inc li{display:flex;gap:12px;align-items:baseline;color:rgba(255,255,255,.9);font-size:1rem}
+.cs-inc li::before{content:"";width:18px;border-top:1.5px dashed var(--rose-soft);flex:none;transform:translateY(-4px)}
+.cs-ideal{font-family:var(--f-display);font-style:italic;font-size:1.2rem;color:var(--rose-soft);margin-bottom:20px}
+.cs-meta{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 28px}
+.cs-meta li{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.85)}
+.cs-film{position:relative;margin-top:clamp(36px,5vw,64px);padding:26px 0;background:rgba(13,8,8,.78);border-radius:4px}
+.cs-film::before,.cs-film::after{content:"";position:absolute;left:12px;right:12px;height:7px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.3) 0 10px,transparent 10px 22px);border-radius:2px}
+.cs-film::before{top:9px}.cs-film::after{bottom:9px}
+.cs-strip{display:flex;gap:10px;overflow-x:auto;padding:0 16px;scrollbar-width:none}
+.cs-strip::-webkit-scrollbar{display:none}
+.cs-strip button{flex:0 0 118px;aspect-ratio:4/5;border:0;padding:0;border-radius:2px;overflow:hidden;opacity:.5;transition:opacity .3s,transform .3s;background:#000}
+.cs-strip button:hover{opacity:.85}
+.cs-strip button[aria-current=true]{opacity:1;transform:translateY(-3px);outline:2px solid var(--rose-soft);outline-offset:2px}
+.cs-strip img{width:100%;height:100%;object-fit:cover}
+.fade{animation:fade .55s both}
+@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* personalizador */
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.lab-stage{background:var(--paper);border-radius:8px;padding:clamp(18px,3vw,36px);display:grid;place-items:center;border:1px solid var(--line)}
+.towel{container-type:inline-size;position:relative;width:min(100%,400px);aspect-ratio:1/1.02;background:#fff;border-radius:4px 4px 0 0;box-shadow:0 24px 40px -26px rgba(60,40,40,.45),0 0 0 1px #efe7e3;overflow:hidden;background-image:repeating-linear-gradient(0deg,rgba(0,0,0,.018) 0 1px,transparent 1px 4px)}
+.towel .art{position:absolute;left:0;right:0;top:0;bottom:30%;display:grid;place-items:center}
+.towel .ini{position:absolute;font-family:var(--f-display);font-weight:600;font-size:60cqw;line-height:1;color:var(--ini,#E4D5A6);opacity:.82;left:50%;top:48%;transform:translate(-50%,-50%);transition:color .3s}
+.towel .nm{position:relative;font-family:var(--f-script);font-size:min(24cqw,120cqw / var(--n,5));line-height:1;color:var(--thread,#8C9580);white-space:nowrap;transition:color .3s;text-shadow:0 1px 0 rgba(255,255,255,.4);margin-top:6cqw}
+.towel .band{position:absolute;left:0;right:0;bottom:0;height:30%;background-color:#fff;border-top:3px solid var(--thread,#8C9580);background-image:linear-gradient(90deg,var(--b) 50%,transparent 50%),linear-gradient(var(--b) 50%,transparent 50%);background-size:12px 12px;transition:border-color .3s}
+.towel .band[data-f=linho]{background-image:repeating-linear-gradient(90deg,rgba(120,100,70,.12) 0 1px,transparent 1px 3px);background-color:#E8E0D0}
+.towel .lace{position:absolute;left:0;right:0;bottom:0;height:14px;background:radial-gradient(circle at 7px 14px,transparent 5px,#fff 5.5px) 0 0/14px 14px repeat-x;filter:drop-shadow(0 -1px 0 rgba(0,0,0,.08))}
+.towel[data-lace="0"] .lace{display:none}
+.lab-form{display:grid;gap:22px}
+.field{display:grid;gap:8px}
+.field>label,.field>span.l{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--rose-deep)}
+.inp{width:100%;min-height:52px;padding:0 20px;font:inherit;font-weight:300;color:var(--ink);background:var(--paper);border:1.5px dashed var(--rose);border-radius:999px;transition:background .2s,border-color .2s}
+.inp::placeholder{color:#a99c98}
+.inp:focus{outline:none;background:#fff;border-style:solid;border-color:var(--rose-deep)}
+textarea.inp{padding:14px 22px;border-radius:24px;min-height:100px;resize:vertical}
+select.inp{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--rose-deep) 50%),linear-gradient(135deg,var(--rose-deep) 50%,transparent 50%);background-position:calc(100% - 24px) 50%,calc(100% - 18px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:46px}
+.swatches{display:flex;flex-wrap:wrap;gap:12px}
+.sw{position:relative;width:46px;height:46px;border-radius:50%;border:0;background:var(--c);box-shadow:inset 0 0 0 3px #fff,0 0 0 1px var(--line);transition:transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw[aria-pressed=true]{box-shadow:inset 0 0 0 3px #fff,0 0 0 2px var(--rose-deep)}
+.sw.ft{border-radius:10px;background-image:linear-gradient(90deg,rgba(255,255,255,.55) 50%,transparent 50%),linear-gradient(rgba(255,255,255,.55) 50%,transparent 50%);background-size:8px 8px}
+.sw.ft[data-f=linho]{background-image:repeating-linear-gradient(90deg,rgba(120,100,70,.18) 0 1px,transparent 1px 3px)}
+.sw-name{font-size:.9rem;color:var(--muted);min-height:1.5em}
+.toggle{display:flex;align-items:center;gap:12px;font-size:.95rem;cursor:pointer}
+.toggle input{width:20px;height:20px;accent-color:var(--rose-deep)}
+
+/* etapas */
+.steps{position:relative;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
+.steps::before,.steps::after{content:"";position:absolute;top:27px;left:10%;height:0;border-top:2px dashed var(--rose-soft)}
+.steps::before{right:10%}
+.steps::after{width:calc(80% * var(--p,0));border-color:var(--rose)}
+.step{position:relative;text-align:center;display:grid;justify-items:center;gap:10px;align-content:start}
+.step b{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;background:var(--paper);border:1.5px dashed var(--rose-soft);color:var(--rose);font-family:var(--f-display);font-size:1.5rem;font-weight:600;position:relative;z-index:1;transition:background .4s,color .4s,border-color .4s}
+.step.on b{background:var(--rose);color:#fff;border:1.5px solid var(--rose)}
+.step h3{font-size:1.4rem;margin-top:6px}
+.step p{font-size:.95rem;color:var(--muted);max-width:15em}
+
+/* galeria */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px}
+.chip{border:1.5px dashed var(--rose);background:transparent;border-radius:999px;padding:9px 20px;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;transition:background .2s,color .2s}
+.chip[aria-pressed=true]{background:var(--rose);color:#fff;border-style:solid}
+.gal-wrap{position:relative}
+.gal{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 2px 10px;-webkit-overflow-scrolling:touch}
+.gal::-webkit-scrollbar{display:none}
+.gal figure{flex:0 0 min(300px,76%);margin:0;scroll-snap-align:start;min-width:0}
+.gal button.pic{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;border-radius:6px;overflow:hidden;background:var(--paper);position:relative}
+.gal button.pic::after{content:"";position:absolute;inset:9px;border:1.5px dashed rgba(255,255,255,.9);opacity:0;transition:opacity .3s;pointer-events:none}
+.gal button.pic:hover::after{opacity:1}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.gal button.pic:hover img{transform:scale(1.05)}
+.gal figcaption{padding-top:10px;font-family:var(--f-display);font-size:1.2rem;color:var(--ink)}
+.gal figcaption small{display:block;font-family:var(--f-body);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.gal-nav{display:flex;gap:10px;justify-content:flex-end;margin-top:20px}
+.lb{position:fixed;inset:0;z-index:200;background:rgba(36,28,28,.88);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:max(16px,env(safe-area-inset-top,0px)) var(--gutter-r) max(16px,env(safe-area-inset-bottom,0px)) var(--gutter-l)}
+.lb[hidden]{display:none}
+.lb figure{margin:0;display:grid;gap:12px;justify-items:center;min-width:0}
+.lb img{max-height:80vh;max-width:100%;width:auto;border-radius:4px;object-fit:contain}
+.lb figcaption{color:#fff;font-family:var(--f-display);font-size:1.3rem;text-align:center}
+.lb .circ{border-color:#fff;color:#fff}
+.lb .circ:hover{background:rgba(255,255,255,.18)}
+.lb .x{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:var(--gutter-r)}
+
+/* bastidores */
+.bts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);align-items:start}
+.vid{display:grid;gap:18px;justify-items:center;text-align:center}
+.vid .frame{position:relative;width:min(100%,320px)}
+.vid .frame::before{content:"";position:absolute;inset:-12px;border:1.5px dashed var(--rose);border-radius:30px}
+.vid video{position:relative;width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:22px;background:var(--rose-soft)}
+.play{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:0;background:rgba(255,252,250,.92);color:var(--rose-deep);display:grid;place-items:center;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);z-index:2;transition:transform .25s}
+.play:hover{transform:scale(1.08)}
+.play svg{width:26px;height:26px;margin-left:4px}
+.vid h3{font-size:1.7rem}
+.vid p{color:var(--muted);max-width:24em}
+
+/* pedido */
+.order{background:linear-gradient(135deg,var(--rose-soft),var(--blush));position:relative;overflow:hidden}
+.order .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,6vw,80px);align-items:center}
+.order h2{font-size:clamp(2.3rem,5vw,3.8rem)}
+.order h2 em{font-style:italic;color:var(--rose-deep)}
+.order .lead{color:var(--muted);margin-top:16px;max-width:26em}
+.flower{width:84px;margin-top:30px;opacity:.9}
+.card{background:rgba(255,252,250,.9);padding:clamp(22px,3.5vw,40px);border-radius:10px;display:grid;gap:20px;box-shadow:0 30px 60px -36px rgba(100,60,60,.5)}
+.err{font-size:.85rem;color:#a3342f;min-height:1.2em}
+.sent{display:grid;gap:12px;padding:16px 18px;border-radius:12px;background:var(--sage-soft);color:#3C4733;font-size:.95rem}
+.sent[hidden]{display:none}
+
+/* rodapé */
+.foot{background:var(--ink);color:#EADFDB;padding-block:56px 40px}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+.foot img{height:78px;width:auto;filter:brightness(0) invert(.92)}
+.foot h4{margin:0 0 12px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:500;color:var(--rose-soft)}
+.foot p,.foot a{font-size:.98rem;color:#EADFDB;text-decoration:none;display:block;margin-bottom:6px}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot .copy{grid-column:1/-1;border-top:1px dashed rgba(255,255,255,.25);padding-top:22px;margin-top:10px;font-size:.8rem;color:#b9aaa5}
+
+/* whatsapp flutuante */
+.wa{position:fixed;z-index:90;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;text-decoration:none}
+.wa-btn{width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 12px 28px -8px rgba(18,140,74,.75);position:relative;transition:transform .25s}
+.wa-btn::before{content:"";position:absolute;inset:0;border-radius:50%;background:var(--wa);animation:pulse 2.4s ease-out infinite;z-index:-1}
+.wa:hover .wa-btn{transform:scale(1.08)}
+.wa-btn svg{width:34px;height:34px;fill:#fff}
+.wa-tip{order:-1;background:#fff;color:var(--ink);font-size:.88rem;padding:9px 16px;border-radius:999px;box-shadow:0 10px 26px -12px rgba(0,0,0,.45);opacity:0;transform:translateX(10px);pointer-events:none;transition:opacity .3s,transform .3s;white-space:nowrap}
+.wa:hover .wa-tip,.wa:focus-visible .wa-tip,.wa.hint .wa-tip{opacity:1;transform:none}
+@keyframes pulse{0%{transform:scale(1);opacity:.55}100%{transform:scale(1.75);opacity:0}}
+
+/* responsivo */
+@media (max-width:900px){
+  .nav{position:fixed;left:0;right:0;top:calc(72px + env(safe-area-inset-top,0px));flex-direction:column;align-items:stretch;gap:0;background:var(--paper);padding:8px var(--gutter-r) 20px var(--gutter-l);border-bottom:1px solid var(--line);box-shadow:0 24px 30px -24px rgba(0,0,0,.35);transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .25s,transform .25s,visibility .25s}
+  .nav.open{opacity:1;transform:none;visibility:visible}
+  .nav a{padding:16px 0;border-bottom:1px dashed var(--line);font-size:.8rem}
+  .burger{display:block}
+  .hero-in,.lab,.order .wrap,.bts{grid-template-columns:minmax(0,1fr)}
+  .hero{min-height:0;padding-block:calc(72px + env(safe-area-inset-top,0px) + 36px) 90px}
+  .hero-card{width:min(100%,300px)}
+  .cue{display:none}
+  .cs-main,.cs-stage{grid-template-columns:minmax(0,1fr)}
+  .cs-list{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;gap:8px;scrollbar-width:none;padding-bottom:4px}
+  .cs-list::-webkit-scrollbar{display:none}
+  .cs-list [role=tab]{display:block;border:1.5px dashed rgba(255,255,255,.3);border-radius:999px;padding:8px 18px;font-size:1.1rem;white-space:nowrap}
+  .cs-list [role=tab] small{display:none}
+  .cs-list [role=tab][aria-selected=true]{padding-left:18px;border-color:var(--rose-soft)}
+  .cs-photo{width:min(100%,360px);justify-self:center}
+  .cs-ghost{top:-60px}
+  .cs-strip button{flex-basis:92px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:4px}
+  .steps::before,.steps::after{top:28px;bottom:28px;left:32px;right:auto;height:auto;width:0;border-top:0;border-left:2px dashed var(--rose-soft)}
+  .steps::after{height:calc((100% - 56px) * var(--p,0));width:0;border-color:var(--rose)}
+  .step{grid-template-columns:56px minmax(0,1fr);justify-items:start;text-align:left;column-gap:20px;row-gap:2px}
+  .step b{grid-row:span 2}
+  .step h3{margin-top:4px}
+  .foot .wrap{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .wa-btn{width:58px;height:58px}
+  .wa-tip{display:none}
+  .btn{width:100%}
+  .hero .cta{flex-direction:column;align-items:stretch}
+  .brand span{font-size:.7rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;filter:none;transform:none;transition:none}
+  .hero::after,.hero-bg img.on,.hero-bg img.prev,.reel-track,.cue i{animation:none}
+  .reel{overflow-x:auto}
+  .dots button.on::after{animation:none;transform:scaleX(1)}
+  .stitch-name svg{clip-path:none}
+  .stitch-name text{fill-opacity:1;animation:none!important}
+  .wa-btn::before{animation:none}
+  .fade{animation:none}
+}
+</style>
+
+</head>
+<body>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="top at-top">
+  <div class="wrap">
+    <a class="brand" href="#topo" aria-label="Marcella Peres Bordados, início">
+      <img src="img/flor.png" alt="" width="40" height="47">
+      <span>Marcella<br>Peres</span>
+    </a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><i></i></button>
+    <nav class="nav" id="nav" aria-label="Principal">
+      <a href="#catalogo">Serviços</a>
+      <a href="#monte">Monte o seu</a>
+      <a href="#etapas">Como funciona</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#bastidores">Bastidores</a>
+      <a href="#pedido">Contato</a>
+    </nav>
+  </div>
+</header>
+
+<main id="topo">
+  <section class="hero" id="hero">
+    <div class="hero-bg" id="heroBg" aria-hidden="true"><img src="img/oliver.jpg" alt="" class=on><img src="img/enrico.jpg" alt="" loading=lazy><img src="img/laura.jpg" alt="" loading=lazy><img src="img/maite.jpg" alt="" loading=lazy><img src="img/ian.jpg" alt="" loading=lazy></div>
+    <div class="spot" aria-hidden="true"></div>
+    <div class="wrap hero-in">
+      <div>
+        <span class="eyebrow">Ateliê de bordado eletrônico</span>
+        <h1>O nome do seu bebê, <em>bordado</em> com carinho</h1>
+        <div class="stitch-name" id="stitchName" aria-hidden="true"><svg viewBox="0 0 440 150" height="100%"><text x="6" y="110">Oliver</text></svg></div>
+        <p class="lead">Toalhas com capuz, fraldas, kits de enxoval e saídas de maternidade com nome, monograma e desenhos personalizados. Você escolhe as cores e o tecido, e o ateliê cuida do resto.</p>
+        <div class="cta">
+          <a class="btn btn--wa" data-wa="Olá! Vim pelo site e gostaria de um orçamento de bordado." href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.26-.3.58-.37.77-.37h.55c.18 0 .42-.07.65.5.25.58.84 2.03.91 2.18.07.14.12.32.02.5-.1.2-.15.32-.3.5l-.45.5c-.15.15-.3.31-.13.6.18.3.78 1.28 1.68 2.07 1.15 1.02 2.12 1.34 2.42 1.49.3.14.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.73.82 2.02.97.3.15.5.22.57.35.07.12.07.7-.17 1.4Z"/></svg>Pedir orçamento</a>
+          <button class="btn btn--glass" id="playReel" type="button"><span class="pl"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M1 0v12l11-6z"/></svg></span>Assistir ao vídeo</button>
+        </div>
+      </div>
+      <div class="hero-card" id="heroCard">
+        <div class="hc"><img src="img/oliver.jpg" alt="Oliver: Toalha com capuz, bordado personalizado" class=on><img src="img/enrico.jpg" alt="Enrico: Kit com barra xadrez, bordado personalizado" loading=lazy><img src="img/laura.jpg" alt="Laura: Bichinhos e flores, bordado personalizado" loading=lazy><img src="img/maite.jpg" alt="Maitê: Coroa de flores e laço, bordado personalizado" loading=lazy><img src="img/ian.jpg" alt="Ian: Toalha e fraldas, bordado personalizado" loading=lazy><span class="cap" id="heroCap">Oliver · Toalha com capuz</span></div>
+        <div class="dots" role="group" aria-label="Escolher foto"><button aria-label="Ver foto 1: Oliver" class=on></button><button aria-label="Ver foto 2: Enrico"></button><button aria-label="Ver foto 3: Laura"></button><button aria-label="Ver foto 4: Maitê"></button><button aria-label="Ver foto 5: Ian"></button></div>
+      </div>
+    </div>
+    <a class="cue" href="#catalogo" aria-label="Rolar para o catálogo"><span>Role</span><i></i></a>
+  </section>
+  <div class="reel" aria-label="Nomes bordados, entre outros"><div class="reel-track"><div class="reel-group"><span>Ian</span><i></i><span>Oliver</span><i></i><span>Enrico</span><i></i><span>Alice</span><i></i><span>Elias</span><i></i><span>Laura</span><i></i><span>Maitê</span><i></i><span>Vicente</span><i></i><em>entre outros</em><i></i></div><div class="reel-group" aria-hidden="true"><span>Ian</span><i></i><span>Oliver</span><i></i><span>Enrico</span><i></i><span>Alice</span><i></i><span>Elias</span><i></i><span>Laura</span><i></i><span>Maitê</span><i></i><span>Vicente</span><i></i><em>entre outros</em><i></i></div></div></div>
+
+  <section class="cs" id="catalogo">
+    <div class="cs-bg" id="csBg" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">O que fazemos</span>
+        <h2>Catálogo de <em>serviços</em></h2>
+        <p>Escolha uma categoria para ver o que está incluso e pedir um orçamento já com o assunto preenchido.</p>
+      </div>
+      <div class="cs-main rv">
+        <div class="cs-list" role="tablist" aria-label="Serviços" aria-orientation="vertical" id="catList"></div>
+        <div class="cs-stage" role="tabpanel" id="catView" aria-live="polite">
+          <div class="cs-photo"><img id="catImg" src="img/oliver.jpg" alt=""><span class="idx" id="catIdx">01 / 07</span></div>
+          <div class="cs-txt" id="catTxt">
+            <span class="cs-ghost" id="catGhost" aria-hidden="true">01</span>
+            <h3 id="catTitle"></h3>
+            <p class="lead" id="catDesc"></p>
+            <ul class="cs-inc" id="catInc"></ul>
+            <p class="cs-ideal" id="catIdeal"></p>
+            <ul class="cs-meta" id="catTags"></ul>
+            <a class="btn" id="catCta" href="https://wa.me/" target="_blank" rel="noopener">Solicitar orçamento</a>
+          </div>
+        </div>
+      </div>
+      <div class="cs-film rv" aria-label="Todos os serviços em imagens"><div class="cs-strip" id="csStrip"></div></div>
+    </div>
+  </section>
+
+  <section class="stmt" aria-label="Frase do ateliê">
+    <img class="stmt-img" src="img/enrico.jpg" alt="" loading="lazy">
+    <div class="wrap rv">
+      <span class="eyebrow">Feito ponto a ponto</span>
+      <blockquote>Cada ponto guarda <em>um nome</em>, um começo e muito cuidado.</blockquote>
+      <hr>
+    </div>
+  </section>
+
+  <section class="sec sec--blush" id="monte">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Veja antes de pedir</span>
+        <h2>Monte o <em>seu bordado</em></h2>
+        <p>Digite o nome, escolha a cor da linha e o tecido da barra. A prévia é uma simulação para dar uma ideia; a arte final é combinada com você no WhatsApp.</p>
+      </div>
+      <div class="lab rv">
+        <div class="lab-stage">
+          <div class="towel" id="towel" data-lace="1" style="--n:4">
+            <div class="art"><span class="ini" id="pvIni">I</span><span class="nm" id="pvName">Ian</span></div>
+            <div class="band" id="pvBand" data-f="xadrez" style="--b:rgba(157,187,224,.55)"></div>
+            <div class="lace"></div>
+          </div>
+        </div>
+        <form class="lab-form" id="labForm" novalidate>
+          <div class="field">
+            <label for="labName">Nome do bebê</label>
+            <input class="inp" id="labName" maxlength="16" value="Ian" autocomplete="off" placeholder="Ex.: Helena">
+          </div>
+          <div class="field">
+            <label for="labPiece">Peça</label>
+            <select class="inp" id="labPiece">
+              <option>Toalha com capuz</option>
+              <option>Fralda de ombro</option>
+              <option>Kit de enxoval</option>
+              <option>Saída de maternidade</option>
+              <option>Outra peça</option>
+            </select>
+          </div>
+          <div class="field">
+            <span class="l">Cor da linha</span>
+            <div class="swatches" id="threads"></div>
+            <div class="sw-name" id="threadName"></div>
+          </div>
+          <div class="field">
+            <span class="l">Tecido da barra</span>
+            <div class="swatches" id="fabrics"></div>
+            <div class="sw-name" id="fabricName"></div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="labLace" checked> Acabamento em renda</label>
+          <a class="btn btn--wa" id="labCta" href="https://wa.me/" target="_blank" rel="noopener">Pedir este bordado</a>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="etapas">
+    <div class="wrap">
+      <div class="sec-head rv" style="margin-inline:auto;text-align:center">
+        <span class="eyebrow">Como funciona</span>
+        <h2>Etapas do <em>seu pedido</em></h2>
+      </div>
+      <ol class="steps rv" id="steps">
+        <li class="step"><b>1</b><h3>Conversa</h3><p>Você conta a peça, o nome, as cores e a ocasião.</p></li>
+        <li class="step"><b>2</b><h3>Arte</h3><p>Escolhemos fonte, desenho e posição do bordado.</p></li>
+        <li class="step"><b>3</b><h3>Aprovação</h3><p>Você confere a prévia e confirma os detalhes.</p></li>
+        <li class="step"><b>4</b><h3>Bordado</h3><p>A peça é bordada, passada e conferida ponto a ponto.</p></li>
+        <li class="step"><b>5</b><h3>Entrega</h3><p>Seu pedido segue embalado, pronto para presentear.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec sec--blush" id="trabalhos">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Portfólio</span>
+        <h2>Nossos <em>trabalhos</em></h2>
+        <p>Toque numa foto para ampliar. Use as setas ou arraste para ver mais.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar trabalhos">
+        <button class="chip" data-f="all" aria-pressed="true">Todos</button>
+        <button class="chip" data-f="toalhas" aria-pressed="false">Toalhas</button>
+        <button class="chip" data-f="fraldas" aria-pressed="false">Fraldas e kits</button>
+        <button class="chip" data-f="saidas" aria-pressed="false">Saídas</button>
+      </div>
+      <div class="gal-wrap">
+        <div class="gal" id="gal" tabindex="0" aria-label="Galeria de trabalhos"></div>
+        <div class="gal-nav">
+          <button class="circ" id="galPrev" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="circ" id="galNext" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="bastidores">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <span class="eyebrow">Por dentro do ateliê</span>
+        <h2>Cada pedido, <em>feito à mão</em></h2>
+        <p>Veja como as peças são conferidas, passadas e embaladas antes de chegar à sua casa.</p>
+      </div>
+      <div class="bts rv">
+        <div class="vid">
+          <div class="frame">
+            <video id="v2" src="video/bastidores.mp4" poster="video/bastidores.jpg" playsinline preload="none" controls aria-label="Vídeo dos bastidores do ateliê"></video>
+          </div>
+          <h3>Bastidores do ateliê</h3>
+          <p>Peças passadas e arrumadas na caixa com laço, uma a uma.</p>
+        </div>
+        <div class="vid">
+          <div class="frame">
+            <video id="v1" src="video/unboxing.mp4" poster="video/unboxing.jpg" playsinline preload="none" controls aria-label="Vídeo da abertura da caixa do enxoval Laura"></video>
+          </div>
+          <h3>A abertura da caixa</h3>
+          <p>Almofada e enxoval bordados com o nome, entregues prontos para presentear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec order" id="pedido">
+    <div class="wrap">
+      <div class="rv">
+        <span class="eyebrow">Fale com o ateliê</span>
+        <h2>Pronta para <em>fazer o pedido?</em></h2>
+        <p class="lead">Preencha os dados e a conversa abre no WhatsApp com tudo já escrito. Sem compromisso.</p>
+        <img class="flower" src="img/flor.png" alt="" width="84" height="100">
+      </div>
+      <form class="card stitch rv" id="orderForm" novalidate>
+        <div class="field"><label for="oName">Seu nome</label><input class="inp" id="oName" autocomplete="name" placeholder="Seu nome"></div>
+        <div class="field"><label for="oPhone">Seu WhatsApp</label><input class="inp" id="oPhone" inputmode="tel" autocomplete="tel-national" placeholder="(__) _____-____"></div>
+        <div class="field"><label for="oMsg">O que você procura? <span style="text-transform:none;letter-spacing:0;font-weight:300;color:var(--muted)">(opcional)</span></label><textarea class="inp" id="oMsg" placeholder="Ex.: toalha com capuz para menino, nome Théo, tons de azul"></textarea></div>
+        <div class="err" id="oErr" role="alert"></div>
+        <button class="btn btn--wa" type="submit">Enviar pelo WhatsApp</button>
+        <div class="sent" id="oSent" hidden>
+          <span>Mensagem pronta. Se o WhatsApp não abriu sozinho, use o botão abaixo.</span>
+          <a class="btn btn--wa" id="oLink" href="https://wa.me/" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo.png" alt="Marcella Peres" width="84" height="78"></div>
+    <div>
+      <h4>Contato</h4>
+      <p id="fPhone">WhatsApp: use o botão verde</p>
+      <a id="fInsta" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+      <p id="fCity" hidden></p>
+    </div>
+    <div>
+      <h4>Navegar</h4>
+      <a href="#catalogo">Serviços</a>
+      <a href="#monte">Monte o seu bordado</a>
+      <a href="#trabalhos">Trabalhos</a>
+      <a href="#pedido">Fazer pedido</a>
+    </div>
+    <p class="copy">© <span id="yr"></span> Marcella Peres Bordados. Bordado eletrônico para enxoval de bebê.</p>
+  </div>
+</footer>
+
+<a class="wa" id="waFloat" data-wa="Olá! Vim pelo site e gostaria de um orçamento de bordado." href="https://wa.me/" target="_blank" rel="noopener" aria-label="Falar com o ateliê pelo WhatsApp">
+  <span class="wa-tip">Fale conosco!</span>
+  <span class="wa-btn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm5.8 14.1c-.25.7-1.45 1.33-2 1.4-.5.07-1.13.1-1.82-.12-.42-.13-.96-.31-1.65-.6-2.9-1.25-4.8-4.17-4.94-4.37-.14-.2-1.18-1.57-1.18-3s.75-2.12 1.02-2.41c.26-.3.58-.37.77-.37h.55c.18 0 .42-.07.65.5.25.58.84 2.03.91 2.18.07.14.12.32.02.5-.1.2-.15.32-.3.5l-.45.5c-.15.15-.3.31-.13.6.18.3.78 1.28 1.68 2.07 1.15 1.02 2.12 1.34 2.42 1.49.3.14.47.12.65-.07.17-.2.75-.87.95-1.17.2-.3.4-.25.67-.15.28.1 1.73.82 2.02.97.3.15.5.22.57.35.07.12.07.7-.17 1.4Z"/></svg></span>
+</a>
+
+<div class="vm" id="vm" hidden role="dialog" aria-modal="true" aria-label="Vídeo do ateliê">
+  <button class="circ" id="vmClose" aria-label="Fechar vídeo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  <video id="vmVid" src="video/unboxing.mp4" poster="video/unboxing.jpg" playsinline controls preload="none"></video>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="circ" id="lbPrev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m15 6-6 6 6 6"/></svg></button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="circ" id="lbNext" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="circ x" id="lbClose" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+
+<script>
+/* ===== CONFIGURAÇÃO: edite aqui ===== */
+const CONFIG = {
+  whatsapp: "",            // só dígitos com DDI+DDD, ex.: "5511999998888"
+  whatsappExibir: "",      // como aparece no rodapé, ex.: "(11) 99999-8888"
+  instagram: "",           // usuário sem @, ex.: "marcellaperesbordados"
+  cidade: ""               // ex.: "São Paulo, SP"
+};
+const SERVICES = [
+  {t:"Toalhas com capuz", img:"img/oliver.jpg", alt:"Toalha de banho com capuz bordada com o nome Oliver",
+   d:"Toalha felpuda com capuz bordado com o nome e a inicial do bebê, barra em tecido de sua escolha.",
+   inc:["Capuz bordado com nome e inicial","Barra em xadrez, linho ou renda","Cor de linha à sua escolha"],
+   ideal:"Ideal para o banho do recém-nascido e para presentear.", tags:["Nome","Inicial","Barra em tecido"]},
+  {t:"Fraldas e cueiros", img:"img/maite.jpg", alt:"Fraldas bordadas com coroa de flores e laço",
+   d:"Fraldas de pano e cueiros com monograma, nome ou desenhos delicados, com bico de renda.",
+   inc:["Monograma, nome ou desenho","Bico de renda no acabamento","Combina com a toalha e o kit"],
+   ideal:"Ideal para o dia a dia do bebê e para kits de presente.", tags:["Monograma","Flores","Renda"]},
+  {t:"Nome e monograma", img:"img/ian.jpg", alt:"Toalha com capuz bordada com a inicial I e o nome Ian",
+   d:"Inicial grande combinada com o nome em letra manuscrita, em duas cores de linha.",
+   inc:["Inicial grande e nome manuscrito","Até duas cores de linha","Posição do bordado combinada com você"],
+   ideal:"Ideal para um enxoval com a identidade do bebê.", tags:["Duas cores","Letra manuscrita"]},
+  {t:"Bichinhos e desenhos", img:"img/laura.jpg", alt:"Fraldas com bordado de girafa, elefante e leoa com o nome Laura",
+   d:"Bichinhos, flores e outros desenhos bordados junto com o nome, combinando com o quarto do bebê.",
+   inc:["Girafa, elefante, leoa e outros bichinhos","Flores e laços no desenho","Nome bordado junto do desenho"],
+   ideal:"Ideal para quartos com tema e presentes delicados.", tags:["Bichinhos","Flores","Tema do quarto"]},
+  {t:"Barras e rendas", img:"img/alice-elias.jpg", alt:"Fraldas com barra de renda guipir bordadas com os nomes Alice e Elias",
+   d:"Barras de renda, xadrez ou linho para acabamento. Dá para combinar a barra com o enxoval todo.",
+   inc:["Renda guipir, xadrez ou linho","Tecido da barra escolhido por você","Mesmo acabamento em todas as peças"],
+   ideal:"Ideal para dar um toque clássico a peças lisas.", tags:["Renda guipir","Xadrez","Linho"]},
+  {t:"Kits de enxoval", img:"img/enrico.jpg", alt:"Kit de enxoval com toalhas e fraldas bordadas com o nome Enrico",
+   d:"Toalha, fraldas e demais peças com o mesmo bordado e a mesma barra, formando um conjunto.",
+   inc:["Toalha, fraldas e outras peças","Mesmo bordado e mesma barra","Entrega embalada para presentear"],
+   ideal:"Ideal para maternidade, chá de bebê e presente de nascimento.", tags:["Conjunto","Presente"]},
+  {t:"Saídas de maternidade", img:"img/saida-branca.jpg", alt:"Saída de maternidade em tricô branco com renda e pérolas",
+   d:"Saídas e mantas para a chegada do bebê, com detalhes em renda, pérolas e bordados.",
+   inc:["Conjuntos e mantas em tricô","Detalhes em renda e pérolas","Bordados delicados nas peças"],
+   ideal:"Ideal para a chegada do bebê em casa.", tags:["Tricô","Renda","Pérolas"]}
+];
+const WORKS = [
+  {src:"img/oliver.jpg", t:"Oliver", c:"Toalha com capuz", g:"toalhas", alt:"Toalha com capuz bordada com a inicial O e o nome Oliver em verde"},
+  {src:"img/ian.jpg", t:"Ian", c:"Toalha com capuz e fraldas", g:"toalhas", alt:"Toalha com capuz e fraldas com a inicial I e o nome Ian em azul"},
+  {src:"img/enrico.jpg", t:"Enrico", c:"Kit com barra xadrez", g:"fraldas", alt:"Kit de toalha e fraldas com a inicial E, nome Enrico e barra xadrez bege"},
+  {src:"img/laura.jpg", t:"Laura", c:"Bichinhos e flores", g:"fraldas", alt:"Fraldas bordadas com girafa, elefante e leoa e o nome Laura em rosa"},
+  {src:"img/alice-elias.jpg", t:"Alice e Elias", c:"Renda guipir", g:"toalhas", alt:"Toalhas com barra de renda bordadas com os nomes Alice e Elias"},
+  {src:"img/maite.jpg", t:"Maitê", c:"Coroa de flores e laço", g:"fraldas", alt:"Fraldas com monograma M e nome Maitê dentro de uma coroa de flores com laço"},
+  {src:"img/saida-branca.jpg", t:"Saída branca", c:"Tricô, renda e pérolas", g:"saidas", alt:"Conjunto de tricô branco com renda, pérolas e manta"},
+  {src:"img/bebe-trico.jpg", t:"Saída e manta", c:"Tricô com renda", g:"saidas", alt:"Bebê dormindo em berço com conjunto de tricô branco e manta"},
+  {src:"img/pied-poule.jpg", t:"Pied de poule", c:"Vestido, calça e manta", g:"saidas", alt:"Conjunto pied de poule com gola de babado, laços de veludo e manta"},
+  {src:"img/pied-poule-bebe.jpg", t:"Pied de poule", c:"Conjunto vestido", g:"saidas", alt:"Bebê dormindo com vestido e manta pied de poule"}
+];
+const THREADS = [
+  {n:"Verde sálvia", c:"#8C9F8B"},{n:"Azul bebê", c:"#7FA3D1"},{n:"Rosa", c:"#D98AA3"},
+  {n:"Dourado", c:"#B79A5B"},{n:"Cinza", c:"#8A8D93"},{n:"Marrom", c:"#8C6A52"}
+];
+const FABRICS = [
+  {n:"Xadrez bege", f:"xadrez", c:"#CDB79A"},{n:"Xadrez rosa", f:"xadrez", c:"#E9A9BC"},
+  {n:"Xadrez azul", f:"xadrez", c:"#9DBBE0"},{n:"Xadrez verde", f:"xadrez", c:"#A9BFA4"},
+  {n:"Linho", f:"linho", c:"#E8E0D0"}
+];
+/* ===================================== */
+
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const waBase = () => CONFIG.whatsapp ? "https://wa.me/" + CONFIG.whatsapp : "https://wa.me/";
+const waLink = txt => waBase() + "?text=" + encodeURIComponent(txt);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* WhatsApp: todos os botões com data-wa */
+$$("[data-wa]").forEach(a => a.href = waLink(a.dataset.wa));
+if (CONFIG.whatsappExibir) $("#fPhone").textContent = "WhatsApp: " + CONFIG.whatsappExibir;
+if (CONFIG.instagram) { const i=$("#fInsta"); i.hidden=false; i.href="https://instagram.com/"+CONFIG.instagram; i.textContent="Instagram @"+CONFIG.instagram; }
+if (CONFIG.cidade) { const c=$("#fCity"); c.hidden=false; c.textContent=CONFIG.cidade; }
+$("#yr").textContent = new Date().getFullYear();
+{ const w=$("#waFloat"); setTimeout(()=>{w.classList.add("hint"); setTimeout(()=>w.classList.remove("hint"),3800)},3500); }
+
+/* menu */
+const burger=$("#burger"), nav=$("#nav");
+burger.addEventListener("click",()=>{const o=nav.classList.toggle("open");burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Fechar menu":"Abrir menu")});
+$$("#nav a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");burger.setAttribute("aria-expanded","false")}));
+
+/* aparecer ao rolar (só desliza, nunca esconde) */
+const io = new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(el=>io.observe(el));
+
+/* herói: troca de fotos, nome bordado, paralaxe */
+const HERO = [
+  {n:"Oliver", c:"Toalha com capuz"},{n:"Enrico", c:"Kit com barra xadrez"},{n:"Laura", c:"Bichinhos e flores"},
+  {n:"Maitê", c:"Coroa de flores e laço"},{n:"Ian", c:"Toalha e fraldas"}
+];
+const hero=$("#hero"), hbgEl=$("#heroBg"), hcard=$(".hc");
+const hbg=$$("#heroBg img"), hci=$$(".hc img"), dots=$$(".dots button");
+const stitch=$("#stitchName"), stext=$("#stitchName text");
+let hi=0, htimer=null;
+function heroGo(i){
+  const n=(i+HERO.length)%HERO.length, first=!stitch.classList.contains("go");
+  if(n!==hi||first){
+    hbg.forEach((el,k)=>{el.classList.remove("prev"); if(el.classList.contains("on")&&k!==n){el.classList.remove("on");el.classList.add("prev")}});
+    hbg[n].classList.remove("prev"); hbg[n].classList.add("on");
+  }
+  hi=n;
+  hci.forEach((el,k)=>el.classList.toggle("on",k===hi));
+  dots.forEach((d,k)=>{d.classList.remove("on");d.setAttribute("aria-current",k===hi?"true":"false");if(k===hi){void d.offsetWidth;d.classList.add("on")}});
+  $("#heroCap").textContent=HERO[hi].n+" · "+HERO[hi].c;
+  stext.textContent=HERO[hi].n; stitch.classList.remove("go"); void stitch.offsetWidth; stitch.classList.add("go");
+}
+function heroPlay(){clearInterval(htimer); if(!reduce) htimer=setInterval(()=>heroGo(hi+1),6500)}
+dots.forEach((d,k)=>d.addEventListener("click",()=>{heroGo(k);heroPlay()}));
+heroGo(0); heroPlay();
+document.addEventListener("visibilitychange",()=>document.hidden?clearInterval(htimer):heroPlay());
+if(!reduce && matchMedia("(pointer:fine)").matches){
+  hero.addEventListener("pointermove",e=>{
+    const r=hero.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5;
+    hcard.style.setProperty("--ry",(x*12).toFixed(2)+"deg"); hcard.style.setProperty("--rx",(-y*9).toFixed(2)+"deg");
+    hbgEl.style.setProperty("--px",(-x*22).toFixed(1)+"px"); hbgEl.style.setProperty("--py",(-y*14).toFixed(1)+"px");
+    hero.style.setProperty("--sx",(e.clientX-r.left)+"px"); hero.style.setProperty("--sy",(e.clientY-r.top)+"px");
+  });
+  hero.addEventListener("pointerleave",()=>{hcard.style.setProperty("--ry","0deg");hcard.style.setProperty("--rx","0deg")});
+}
+/* cabeçalho transparente no topo, barra de progresso e paralaxe da frase */
+const topBar=$(".top"), progBar=$("#prog"), stmt=$(".stmt"), stmtImg=$(".stmt-img");
+function onScroll(){
+  const y=scrollY, max=document.documentElement.scrollHeight-innerHeight;
+  topBar.classList.toggle("at-top",y<40);
+  progBar.style.setProperty("--sp",max>0?(y/max).toFixed(4):0);
+  if(!reduce){
+    hbgEl.style.setProperty("--sy",(Math.min(y,900)*.22).toFixed(1)+"px");
+    const r=stmt.getBoundingClientRect();
+    if(r.bottom>0&&r.top<innerHeight) stmtImg.style.transform=`translate3d(0,${((r.top+r.height/2-innerHeight/2)*-.14).toFixed(1)}px,0)`;
+  }
+}
+addEventListener("scroll",onScroll,{passive:true}); addEventListener("resize",onScroll); onScroll();
+/* vídeo em tela cheia */
+const vm=$("#vm"), vmv=$("#vmVid");
+$("#playReel").addEventListener("click",()=>{vm.hidden=false;document.body.style.overflow="hidden";vmv.currentTime=0;vmv.play().catch(()=>{});$("#vmClose").focus()});
+function closeVm(){vm.hidden=true;vmv.pause();document.body.style.overflow="";$("#playReel").focus()}
+$("#vmClose").addEventListener("click",closeVm);
+vm.addEventListener("click",e=>{if(e.target===vm)closeVm()});
+addEventListener("keydown",e=>{if(!vm.hidden&&e.key==="Escape")closeVm()});
+/* só um vídeo toca por vez */
+$$("#bastidores video").forEach(v=>v.addEventListener("play",()=>$$("#bastidores video").forEach(o=>{if(o!==v)o.pause()})));
+
+/* catálogo */
+let cur = 0, csTimer = null, csStopped = false;
+const list = $("#catList"), strip = $("#csStrip"), csBg = $("#csBg");
+const pad = n => String(n).padStart(2,"0");
+const center = (box, el) => { if (box.scrollWidth > box.clientWidth) box.scrollTo({left: el.offsetLeft - box.clientWidth/2 + el.offsetWidth/2, behavior: reduce ? "auto" : "smooth"}); };
+SERVICES.forEach((s,i)=>{
+  const b=document.createElement("button");
+  b.setAttribute("role","tab"); b.id="tab"+i; b.setAttribute("aria-selected","false"); b.tabIndex=-1;
+  b.innerHTML=`<small>${pad(i+1)}</small><span>${s.t}</span>`;
+  b.addEventListener("click",()=>show(i,true,true));
+  b.addEventListener("keydown",e=>{
+    if(["ArrowDown","ArrowRight"].includes(e.key)){e.preventDefault();show((cur+1)%SERVICES.length,true,true)}
+    if(["ArrowUp","ArrowLeft"].includes(e.key)){e.preventDefault();show((cur-1+SERVICES.length)%SERVICES.length,true,true)}
+  });
+  list.appendChild(b);
+  const bg=document.createElement("img"); bg.src=s.img; bg.alt=""; bg.loading="lazy"; csBg.appendChild(bg);
+  const f=document.createElement("button"); f.type="button"; f.setAttribute("aria-label","Ver "+s.t); f.tabIndex=-1;
+  f.innerHTML=`<img src="${s.img}" alt="" loading="lazy">`; f.addEventListener("click",()=>show(i,false,true)); strip.appendChild(f);
+});
+function show(i, focus, user){
+  if(user){csStopped=true;clearInterval(csTimer)}
+  cur=i; const s=SERVICES[i];
+  $$("#catList [role=tab]").forEach((b,k)=>{b.setAttribute("aria-selected",k===i);b.tabIndex=k===i?0:-1});
+  $$("#csStrip button").forEach((b,k)=>b.setAttribute("aria-current",k===i));
+  $$("#csBg img").forEach((b,k)=>b.classList.toggle("on",k===i));
+  const tab=$("#tab"+i); if(focus) tab.focus({preventScroll:true});
+  center(list,tab); center(strip,strip.children[i]);
+  const img=$("#catImg"), txt=$("#catTxt");
+  img.src=s.img; img.alt=s.alt; img.style.animation="none"; void img.offsetWidth; img.style.animation="";
+  $("#catIdx").textContent=pad(i+1)+" / "+pad(SERVICES.length); $("#catGhost").textContent=pad(i+1);
+  $("#catTitle").textContent=s.t; $("#catDesc").textContent=s.d; $("#catIdeal").textContent=s.ideal;
+  $("#catInc").innerHTML=s.inc.map(t=>`<li>${t}</li>`).join("");
+  $("#catTags").innerHTML=s.tags.map(t=>`<li>${t}</li>`).join("");
+  $("#catCta").href=waLink(`Olá! Vim pelo site e gostaria de um orçamento de: ${s.t}.`);
+  $("#catView").setAttribute("aria-labelledby","tab"+i);
+  [img.parentElement,txt].forEach(el=>{el.classList.remove("fade");void el.offsetWidth;el.classList.add("fade")});
+}
+show(0);
+/* o catálogo avança sozinho enquanto está na tela, até a pessoa interagir */
+const csSec=$("#catalogo");
+function csPlay(){clearInterval(csTimer); if(!csStopped&&!reduce) csTimer=setInterval(()=>show((cur+1)%SERVICES.length),7000)}
+new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?csPlay():clearInterval(csTimer)),{threshold:.35}).observe(csSec);
+$(".cs-main").addEventListener("pointerenter",()=>clearInterval(csTimer));
+$(".cs-main").addEventListener("pointerleave",csPlay);
+
+/* personalizador */
+const towel=$("#towel"), nameIn=$("#labName");
+let thr=THREADS[0], fab=FABRICS[0];
+function swatches(box, items, onPick, ft){
+  items.forEach((it,i)=>{
+    const b=document.createElement("button");
+    b.type="button"; b.className="sw"+(ft?" ft":""); b.style.setProperty("--c",it.c); if(it.f) b.dataset.f=it.f;
+    b.setAttribute("aria-label",it.n); b.title=it.n; b.setAttribute("aria-pressed",i===0);
+    b.onclick=()=>{$$(".sw",box).forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");onPick(it)};
+    box.appendChild(b);
+  });
+}
+function paint(){
+  const n=(nameIn.value.trim()||"Nome");
+  $("#pvName").textContent=n;
+  $("#pvIni").textContent=n.charAt(0).toUpperCase();
+  towel.style.setProperty("--n",Math.max(4,n.length));
+  towel.style.setProperty("--thread",thr.c);
+  const band=$("#pvBand"); band.dataset.f=fab.f; band.style.setProperty("--b",fab.f==="xadrez"?fab.c+"99":"transparent");
+  band.style.backgroundColor = fab.f==="xadrez" ? "#fff" : fab.c;
+  if(fab.f==="xadrez") band.style.backgroundImage=`linear-gradient(90deg,${fab.c}99 50%,transparent 50%),linear-gradient(${fab.c}99 50%,transparent 50%)`; else band.style.backgroundImage="";
+  $("#threadName").textContent=thr.n; $("#fabricName").textContent=fab.n;
+  towel.dataset.lace=$("#labLace").checked?"1":"0";
+  const msg=`Olá! Vim pelo site e quero um orçamento.\nPeça: ${$("#labPiece").value}\nNome: ${n}\nLinha: ${thr.n}\nBarra: ${fab.n}\nAcabamento em renda: ${$("#labLace").checked?"sim":"não"}`;
+  $("#labCta").href=waLink(msg);
+}
+swatches($("#threads"),THREADS,t=>{thr=t;paint()});
+swatches($("#fabrics"),FABRICS,f=>{fab=f;paint()},true);
+["input","change"].forEach(ev=>$("#labForm").addEventListener(ev,paint));
+$("#labForm").addEventListener("submit",e=>e.preventDefault());
+paint();
+
+/* etapas: linha se completa ao rolar */
+const steps=$("#steps"), stepEls=$$(".step",steps);
+function prog(){
+  const r=steps.getBoundingClientRect(), vh=innerHeight;
+  const p=Math.min(1,Math.max(0,(vh*.78-r.top)/(r.height+vh*.1)));
+  steps.style.setProperty("--p",p.toFixed(3));
+  stepEls.forEach((s,i)=>s.classList.toggle("on",p>=(i/ (stepEls.length-1))*0.92 || (i===0&&p>0)));
+}
+addEventListener("scroll",prog,{passive:true}); addEventListener("resize",prog); prog();
+
+/* galeria */
+const gal=$("#gal"); let filter="all";
+function renderGal(){
+  gal.innerHTML="";
+  WORKS.filter(w=>filter==="all"||w.g===filter).forEach(w=>{
+    const f=document.createElement("figure");
+    f.innerHTML=`<button class="pic" aria-label="Ampliar foto: ${w.t}"><img loading="lazy" src="${w.src}" alt="${w.alt}"></button><figcaption>${w.t}<small>${w.c}</small></figcaption>`;
+    f.querySelector("button").onclick=()=>openLb(w);
+    gal.appendChild(f);
+  });
+  gal.scrollTo({left:0});
+}
+$$(".chip").forEach(c=>c.onclick=()=>{filter=c.dataset.f;$$(".chip").forEach(x=>x.setAttribute("aria-pressed",x===c));renderGal()});
+const step=()=>Math.max(260,gal.clientWidth*.8);
+$("#galPrev").onclick=()=>gal.scrollBy({left:-step(),behavior:reduce?"auto":"smooth"});
+$("#galNext").onclick=()=>gal.scrollBy({left:step(),behavior:reduce?"auto":"smooth"});
+gal.addEventListener("keydown",e=>{if(e.key==="ArrowRight")$("#galNext").click();if(e.key==="ArrowLeft")$("#galPrev").click()});
+renderGal();
+
+/* inclinação suave nas fotos da galeria */
+gal.addEventListener("pointermove",e=>{
+  const b=e.target.closest(".pic"); if(!b||reduce||e.pointerType!=="mouse")return;
+  const r=b.getBoundingClientRect();
+  b.style.setProperty("--ry",(((e.clientX-r.left)/r.width-.5)*10).toFixed(1)+"deg");
+  b.style.setProperty("--rx",((.5-(e.clientY-r.top)/r.height)*8).toFixed(1)+"deg");
+});
+gal.addEventListener("pointerout",e=>{const b=e.target.closest(".pic");if(b){b.style.setProperty("--ry","0deg");b.style.setProperty("--rx","0deg")}});
+
+/* lightbox */
+const lb=$("#lb"); let lbList=[], lbI=0, lastFocus=null;
+function openLb(w){
+  lbList=WORKS.filter(x=>filter==="all"||x.g===filter); lbI=lbList.indexOf(w); lastFocus=document.activeElement;
+  lb.hidden=false; document.body.style.overflow="hidden"; paintLb(); $("#lbClose").focus();
+}
+function paintLb(){const w=lbList[lbI];$("#lbImg").src=w.src;$("#lbImg").alt=w.alt;$("#lbCap").textContent=w.t+" · "+w.c}
+function closeLb(){lb.hidden=true;document.body.style.overflow="";if(lastFocus)lastFocus.focus()}
+const lbGo=d=>{lbI=(lbI+d+lbList.length)%lbList.length;paintLb()};
+$("#lbPrev").onclick=()=>lbGo(-1); $("#lbNext").onclick=()=>lbGo(1); $("#lbClose").onclick=closeLb;
+lb.addEventListener("click",e=>{if(e.target===lb)closeLb()});
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")lbGo(-1);if(e.key==="ArrowRight")lbGo(1)});
+let tx=0; lb.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)lbGo(d<0?1:-1)});
+
+/* formulário de pedido */
+const ph=$("#oPhone");
+ph.addEventListener("input",()=>{
+  const d=ph.value.replace(/\D/g,"").slice(0,11);
+  let o=d; if(d.length>10)o=`(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`; else if(d.length>6)o=`(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`; else if(d.length>2)o=`(${d.slice(0,2)}) ${d.slice(2)}`; else if(d.length)o=`(${d}`;
+  ph.value=o;
+});
+$("#orderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const n=$("#oName").value.trim(), p=ph.value.replace(/\D/g,""), m=$("#oMsg").value.trim(), err=$("#oErr");
+  if(n.length<2){err.textContent="Digite seu nome.";$("#oName").focus();return}
+  if(p.length<10){err.textContent="Digite o telefone com DDD.";ph.focus();return}
+  err.textContent="";
+  const link=waLink(`Olá! Meu nome é ${n}. Vim pelo site e gostaria de um orçamento de bordado.${m?"\n\n"+m:""}\n\nMeu WhatsApp: ${ph.value}`);
+  $("#oLink").href=link; $("#oSent").hidden=false;
+  const a=document.createElement("a"); a.href=link; a.target="_blank"; a.rel="noopener"; document.body.appendChild(a); a.click(); a.remove();
+});
+</script>
+
+</body>
+</html>
